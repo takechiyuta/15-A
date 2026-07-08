@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LP</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff; font-family: 'Inter', 'Noto Sans JP', sans-serif; }
+
+    /* Layout */
+    .lp {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      align-items: center;
+      padding: 48px 24px;
+      background: #ffffff;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Nav */
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+    }
+    .nav-logo {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #000;
+    }
+
+    /* Buttons */
+    .btn-dark {
+      background: #2c2c2c;
+      border: 1px solid #2c2c2c;
+      border-radius: 8px;
+      padding: 12px;
+      color: #f5f5f5;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-light {
+      background: #e3e3e3;
+      border: 1px solid #767676;
+      border-radius: 8px;
+      padding: 12px;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      padding: 10px;
+    }
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .hero-title {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1.2;
+      color: #000;
+      letter-spacing: -0.96px;
+    }
+    .hero-sub {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #000;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    /* Feature section */
+    .feature {
+      background: #f5f5f5;
+      border-radius: 16px;
+      width: 100%;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .feature-title {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #000;
+      letter-spacing: -0.48px;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      width: 280px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .card-thumb {
+      background: #bfbfbf;
+      height: 180px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .card-thumb-label {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: #000;
+      white-space: nowrap;
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+    }
+    .card-name {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.4;
+      color: #1f2937;
+    }
+    .card-desc {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #6b7280;
+    }
+    .card-price {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #e11d48;
+    }
+    .btn-buy {
+      background: #2563eb;
+      border-radius: 12px;
+      padding: 8px 24px;
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      text-decoration: none;
+    }
+
+    /* CTA */
+    .cta {
+      background: #2c2c2c;
+      border-radius: 16px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px;
+      gap: 24px;
+    }
+    .cta-title {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #f5f5f5;
+      letter-spacing: -0.48px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px;
+      text-align: center;
+    }
+    .footer-text {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="lp">
+
+    <!-- Nav -->
+    <nav class="nav">
+      <p class="nav-logo">ロゴ</p>
+      <button class="btn-dark">Button</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">大見出し</h1>
+        <p class="hero-sub">一言</p>
+        <div class="actions">
+          <button class="btn-dark">Button</button>
+          <button class="btn-light">Button</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature -->
+    <section class="feature">
+      <h2 class="feature-title">見出し</h2>
+      <div class="cards">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-thumb">
+            <span class="card-thumb-label">商品画像</span>
+          </div>
+          <div class="card-body">
+            <p class="card-name">ワイヤレスイヤホン</p>
+            <p class="card-desc">軽量で長時間再生できるBluetoothイヤホン。</p>
+            <p class="card-price">￥4,980</p>
+            <button class="btn-buy">購入する</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-thumb">
+            <span class="card-thumb-label">商品画像</span>
+          </div>
+          <div class="card-body">
+            <p class="card-name">ワイヤレスイヤホン</p>
+            <p class="card-desc">軽量で長時間再生できるBluetoothイヤホン。</p>
+            <p class="card-price">￥4,980</p>
+            <button class="btn-buy">購入する</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-thumb">
+            <span class="card-thumb-label">商品画像</span>
+          </div>
+          <div class="card-body">
+            <p class="card-name">ワイヤレスイヤホン</p>
+            <p class="card-desc">軽量で長時間再生できるBluetoothイヤホン。</p>
+            <p class="card-price">￥4,980</p>
+            <button class="btn-buy">購入する</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2 class="cta-title">見出し</h2>
+      <button class="btn-light">Button</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-text">デザイン土台:Figma's Simple Design System UI Kit is licensed by Figma under CC BY 4.0.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
