@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - プロフィール</title>
+    <style>
+        @charset "UTF-8";
+        :root {
+            --primary-color: #1E3A8A;
+            --secondary-color: #F1F5F9;
+            --accent-color: #F59E0B;
+            --base-color: #FFFFFF;
+            --text-color: #1E293B;
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 64px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--base-color);
+            color: var(--text-color);
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4 { font-weight: bold; color: var(--primary-color); }
+        .hero-title { font-size: 32px; line-height: 1.3; color: var(--text-color); }
+        .section-title-wf {
+            font-size: 16px;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            padding: 4px 12px;
+            display: inline-block;
+            margin-bottom: var(--space-md);
+        }
+        h4 { font-size: 18px; margin-bottom: var(--space-xs); }
+        .caption { font-size: 12px; line-height: 1.5; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-lg); }
+        .section { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        
+        /* PC用の横並びレイアウト */
+        .profile-layout { display: flex; gap: var(--space-xl); align-items: flex-start; }
+        .profile-info { flex: 1; }
+        .skill-section { flex: 1; padding-left: var(--space-lg); border-left: 1px solid var(--secondary-color); }
+        .margin-top-md { margin-top: var(--space-md); }
+        .text-center { text-align: center; }
+        
+        /* ヘッダー */
+        .header { background-color: var(--base-color); border-bottom: 1px solid var(--secondary-color); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1100px; margin: 0 auto; padding: var(--space-sm) var(--space-lg); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 18px; color: var(--text-color); }
+        .nav { display: flex; align-items: center; gap: var(--space-lg); }
+        .nav-item { text-decoration: none; color: var(--text-color); font-size: 12px; }
+        .nav-item:hover { color: var(--primary-color); }
+        
+        /* ヒーローエリア */
+        .works-intro { padding: 40px 0; background-color: var(--secondary-color); text-align: center; }
+        .card { background-color: var(--base-color); border-radius: 8px; padding: var(--space-lg); text-align: center; }
+        .card-image-placeholder { width: 100%; height: 250px; background-color: #D9D9D9; margin-bottom: var(--space-sm); }
+        .skill-stars { color: #333333; }
+        .footer { text-align: center; padding: var(--space-lg); color: #94A3B8; font-size: 10px; }
+
+        /* ――― スマホ用のレスポンシブ対応（画面幅が768px以下の場合） ――― */
+        @media (max-width: 768px) {
+            /* 画面端の余白をスマホ用に狭くする */
+            .container {
+                padding: 0 var(--space-sm);
+            }
+            
+            /* 横並び（flex）を「縦1列（column）」に変更 */
+            .profile-layout {
+                flex-direction: column;
+                gap: var(--space-xl);
+            }
+            
+            /* プロフィール情報とスキルエリアの幅をいっぱいに広げる */
+            .profile-info, .skill-section {
+                width: 100%;
+            }
+            
+            /* PC用の左側の区切り線を消し、スマホ用の余白にリセットする */
+            .skill-section {
+                padding-left: 0;
+                border-left: none;
+            }
+            
+            /* メインタイトルの文字サイズをスマホ向けに縮小 */
+            .hero-title {
+                font-size: 24px;
+            }
+            
+            /* ヘッダーの調整 */
+            .header-container {
+                padding: var(--space-sm);
+            }
+            .nav {
+                gap: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">My Portfolio</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-item">HOME</a>
+                <a href="index.html" class="nav-item">WORKS</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="bg-secondary">
+        <section class="works-intro text-center">
+            <div class="container">
+                <h2 class="hero-title">昨日よりもちょっと新しく、もっと“じぶんらしく”。</h2>
+            </div>
+        </section>
+
+        <section class="section" style="background-color: var(--base-color);">
+            <div class="container">
+                <div class="profile-layout">
+                    <div class="profile-info">
+                        <div class="text-center">
+                            <span class="section-title-wf">name</span>
+                        </div>
+                        <h3 class="margin-top-md text-center">武智悠太</h3>
+                        <div class="card-image-placeholder margin-top-md"></div>
+                        <p class="margin-top-md caption text-center">
+                            名古屋国際工科専門職大学工科学部デジタルエンタテインメント学科
+                        </p>
+                        <p class="margin-top-md text-center">
+                            CG、イラストを主に勉強しています。
+                        </p>
+                    </div>
+
+                    <div class="skill-section">
+                        <div class="margin-top-md text-center">
+                            <h4>★目標★</h4>
+                            <p>Maya全課題Sランク</p>
+                        </div>
+
+                        <div class="margin-top-md card">
+                            <h4>スキルセット</h4>
+                            <p style="text-align: left; display: inline-block;">
+                                Maya: <span class="skill-stars">★★★☆☆</span><br>
+                                HTML/CSS: <span class="skill-stars">★☆☆☆☆</span><br>
+                                Illustration: <span class="skill-stars">★★☆☆☆</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>(C) 2026 My Portfolio</p>
+    </footer>
+
+</body>
+</html>
